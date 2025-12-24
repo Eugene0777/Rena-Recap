@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rena Recap</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="noise"></div>
+  <div class="vignette"></div>
+
+  <main class="app">
+    <!-- INPUT -->
+    <section id="screenInput" class="screen active">
+      <header class="topbar topbar--center">
+        <div class="brand">
+          <div class="mark"></div>
+          <div>
+            <div class="title">Rena Recap</div>
+            <div class="subtitle">Enter your Twitter handle to view your year recap</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="panel panel--center">
+        <h2 class="h2center">Twitter handle</h2>
+        <p class="pcenter">Use <span class="mono">@nickname</span> or <span class="mono">nickname</span></p>
+
+        <div class="row row--center">
+          <input id="twInput" class="input input--center" placeholder="Twitter handle" />
+        </div>
+
+        <div class="row row--center">
+          <button id="startBtn" class="btn btnPrimary btn--wide">Start recap</button>
+        </div>
+
+        <div class="error error--center" id="err"></div>
+      </div>
+    </section>
+
+    <!-- RECAP -->
+    <section id="screenRecap" class="screen">
+      <header class="topbar">
+        <div class="brand">
+          <div class="mark"></div>
+          <div>
+            <div class="title">Rena Recap</div>
+            <div class="subtitle" id="userSub">—</div>
+          </div>
+        </div>
+
+        <div class="controlsRow">
+          <button id="changeUserBtn" class="btn">Change user</button>
+        </div>
+      </header>
+
+      <div class="stage">
+        <div class="outer">
+          <div class="glow"></div>
+
+          <div class="card">
+            <div class="header">
+              <div class="pill" id="pill">RECAP</div>
+              <div class="year">
+                <div class="t">Rena Recap</div>
+                <div id="yearLabel"></div>
+              </div>
+            </div>
+
+            <div class="content">
+              <!-- identity -->
+              <div class="who">
+                <div class="avatar">
+                  <div class="bgPat"></div>
+                  <img id="pfp" alt="pfp" referrerpolicy="no-referrer" />
+                  <div class="shade"></div>
+                </div>
+
+                <div>
+                  <div class="name" id="name">—</div>
+                  <div class="handles">
+                    <span id="tw">@—</span>
+                    <span class="dot">•</span>
+                    <span id="dc" class="dim">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIDES -->
+              <section id="slideMode" class="mode mode--active">
+                <div class="slideTitle" id="metricTitle">—</div>
+
+                <div class="big">
+                  <div class="bigValue" id="metricValue">0</div>
+                </div>
+
+                <div class="line" id="metricLine">—</div>
+
+                <div class="grid">
+                  <div class="ring">
+                    <svg viewBox="0 0 120 120">
+                      <circle class="bgC" cx="60" cy="60" r="48"></circle>
+                      <circle class="fgC" cx="60" cy="60" r="48" id="ringFg"></circle>
+                    </svg>
+                    <div class="ringText">
+                      <div class="top" id="topLabel">TOP —%</div>
+                      <div class="better" id="betterLabel">better than —%</div>
+                    </div>
+                  </div>
+
+                  <div class="box">
+                    <div class="boxTitle">Your performance vs others</div>
+                    <div class="boxDesc" id="boxDesc">—</div>
+                    <div class="mini">
+                      <div>
+                        <div class="miniLabel">Rank</div>
+                        <div class="miniValue" id="rank">#—</div>
+                      </div>
+                      <div>
+                        <div class="miniLabel">Best</div>
+                        <div class="miniValue" id="best">—</div>
+                      </div>
+                      <div>
+                        <div class="miniLabel">Average</div>
+                        <div class="miniValue" id="avg">—</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="smallLine" id="smallLine">—</div>
+              </section>
+
+              <!-- FINAL (all metrics) -->
+              <section id="finalMode" class="mode">
+                <div class="finalTitle">Year summary</div>
+                <div class="finalSubtitle" id="finalSubtitle">—</div>
+
+                <div class="summaryGrid">
+                  <div class="sumCard" id="sum_posts">
+                    <div class="sumHead">Posts</div>
+                    <div class="sumVal" id="sumPosts">0</div>
+                    <div class="sumSub" id="sumPostsTop">TOP —%</div>
+                  </div>
+
+                  <div class="sumCard" id="sum_likes">
+                    <div class="sumHead">Likes</div>
+                    <div class="sumVal" id="sumLikes">0</div>
+                    <div class="sumSub" id="sumLikesTop">TOP —%</div>
+                  </div>
+
+                  <div class="sumCard" id="sum_views">
+                    <div class="sumHead">Views</div>
+                    <div class="sumVal" id="sumViews">0</div>
+                    <div class="sumSub" id="sumViewsTop">TOP —%</div>
+                  </div>
+
+                  <div class="sumCard" id="sum_rtc">
+                    <div class="sumHead">RT + Comments</div>
+                    <div class="sumVal" id="sumRTC">0</div>
+                    <div class="sumSub" id="sumRTCTop">TOP —%</div>
+                  </div>
+                </div>
+
+                <div class="finalLine" id="finalLine">—</div>
+                <div class="finalHint">
+                  Use <span class="mono">←</span> / <span class="mono">→</span> to navigate
+                </div>
+              </section>
+            </div>
+
+            <!-- UNDER-CARD BUTTONS -->
+            <div class="cardControls">
+              <button id="prevBtn" class="btn">← Back</button>
+              <button id="nextBtn" class="btn btnPrimary">Next →</button>
+            </div>
+
+            <div class="footerRow">
+            <div>
+              <span class="dim">Created by</span>
+              <a href="https://x.com/Jacks12300711" target="_blank" rel="noopener noreferrer" class="brandLink"><b>Kuznets</b></a>
+            </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
